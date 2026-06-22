@@ -3,8 +3,11 @@ const app = express();
 const cron = require("node-cron");
 const { checkSLA } = require("./services/slaService");  
 
+const path = require("path");
+
 // ✅ ADD THIS LINE
 app.use(express.json());
+app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
 const complaintRoutes = require("./routes/complaintRoutes");
 

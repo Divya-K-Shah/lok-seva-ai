@@ -22,6 +22,36 @@ function getPriority(text) {
     : "medium";
 }
 
+// 🔹 Token-based Jaccard Similarity helper
+const stopWords = new Set(["is", "a", "an", "the", "on", "in", "at", "near", "to", "for", "of", "and", "or", "with", "here", "there", "this", "that", "these", "those", "it", "its", "by", "from", "up", "about", "into", "over", "after", "before", "out", "off", "down", "no", "not"]);
+
+function getTokens(str) {
+  if (!str) return [];
+  return str.toLowerCase()
+    .replace(/[^a-z0-9\s\u0900-\u097F]/g, "")
+    .split(/\s+/)
+    .filter(w => w && !stopWords.has(w))
+    .map(w => w.replace(/s$/, "")); // simple stemming for plurals (e.g. potholes -> pothole)
+}
+
+function getStringSimilarity(str1, str2) {
+  const tokens1 = new Set(getTokens(str1));
+  const tokens2 = new Set(getTokens(str2));
+  
+  if (tokens1.size === 0 && tokens2.size === 0) return 1;
+  if (tokens1.size === 0 || tokens2.size === 0) return 0;
+  
+  let intersection = 0;
+  for (const token of tokens1) {
+    if (tokens2.has(token)) {
+      intersection++;
+    }
+  }
+  
+  const union = tokens1.size + tokens2.size - intersection;
+  return intersection / union;
+}
+
 exports.getAllComplaints = async (req,res)=>{
 
   try{
@@ -71,6 +101,23 @@ exports.createComplaint = async (req, res) => {
   }
 
   try {
+    // 🔹 Duplicate Detection
+    const activeComplaintsResult = await pool.query(
+      "SELECT id, complaint_text, status FROM complaints WHERE status != 'resolved'"
+    );
+    const existingComplaints = activeComplaintsResult.rows;
+
+    for (const existing of existingComplaints) {
+      const similarity = getStringSimilarity(complaint, existing.complaint_text);
+      if (similarity >= 0.75) {
+        return res.status(409).json({
+          error: "Duplicate complaint detected. A similar complaint is already registered.",
+          duplicate_id: existing.id,
+          duplicate_text: existing.complaint_text
+        });
+      }
+    }
+
     // 🔹 Call Python ML API
     const mlResponse = await axios.post("http://localhost:5000/predict", {
       complaint: complaint,
@@ -121,12 +168,14 @@ if (priority === "high") {
   deadline.setDate(now.getDate() + 4);
 }
 
+const imagePath = req.file ? `uploads/${req.file.filename}` : null;
+
 const result = await pool.query(
   `INSERT INTO complaints 
-  (complaint_text, category, priority, status, department, deadline, created_at)
-  VALUES ($1, $2, $3, $4, $5, $6, $7)
+  (complaint_text, category, priority, status, department, deadline, created_at, image_path)
+  VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
   RETURNING *`,
-  [complaint, category, priority, "pending", department, deadline, now]
+  [complaint, category, priority, "pending", department, deadline, now, imagePath]
 );
 
     // 🔹 Response

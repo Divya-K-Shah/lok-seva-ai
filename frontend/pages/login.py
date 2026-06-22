@@ -1,81 +1,92 @@
 import streamlit as st
 from utils.auth import login
 
-
 def render():
-
-    if st.button("← Back to Home"):
-        st.session_state.page = "home"
-        st.rerun()
+    col_back, _ = st.columns([2, 8])
+    with col_back:
+        st.markdown('<div class="secondary-btn-container">', unsafe_allow_html=True)
+        if st.button("← Back to Home", key="login_back_home_btn"):
+            st.session_state.page = "home"
+            st.rerun()
+        st.markdown('</div>', unsafe_allow_html=True)
 
     st.markdown("""
-    <h2 style='text-align:center;'>🔐 Portal Login</h2>
-    <p style='text-align:center;color:gray;'>Select login type to continue</p>
+    <div style="text-align: center; margin-bottom: 2rem;">
+        <h2 style='margin-bottom: 0.2rem; color: var(--primary-blue); font-size: 2.2rem;'>🔐 Portal Secure Access</h2>
+        <p style='color: var(--text-muted); font-size: 1rem;'>Select your access portal below to continue</p>
+    </div>
     """, unsafe_allow_html=True)
 
-    st.markdown("---")
+    # Wrap form in a neat card layout
+    _, center_col, _ = st.columns([1, 2, 1])
 
-    role = st.selectbox(
-        "Login As",
-        ["User", "Official"]
-    )
+    with center_col:
+        with st.container(border=True):
+            role = st.selectbox(
+                "Access Type",
+                ["Citizen Portal", "Official / Employee Portal"],
+                key="login_role_select"
+            )
+            
+            st.markdown("<div style='height: 10px;'></div>", unsafe_allow_html=True)
 
-    st.markdown("---")
-
-    # USER LOGIN
-    if role == "User":
-
-        st.info("Citizen access for filing and tracking complaints")
-
-        if st.button("Continue as User"):
-            st.session_state.page = "user"
-            st.rerun()
-
-    # OFFICIAL LOGIN
-    elif role == "Official":
-
-        st.markdown("### Official Credentials")
-
-        email = st.text_input(
-            "Email Address",
-            placeholder="admin@loksevaai.gov"
-        )
-
-        password = st.text_input(
-            "Password",
-            type="password"
-        )
-
-        login_btn = st.button("Login")
-
-        if login_btn:
-
-            if not email or not password:
-                st.error("Enter email and password")
-
-            else:
-
-                ok, role = login(email, password)
-
-                if ok:
-
-                    st.success("Login successful")
-
-                    if role == "admin":
-                        st.session_state.page = "admin"
-
-                    elif role == "manager":
-                        st.session_state.page = "manager"
-
+            if role == "Citizen Portal":
+                st.markdown("""
+                <div style="background-color: var(--bg-main); padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem; border: 1px solid var(--border-color);">
+                    <p style="color: var(--text-body); font-size: 0.95rem; line-height: 1.5; margin: 0;">
+                    📢 Public portal for citizens to register issues, upload image attachments, and track department resolution.
+                    </p>
+                </div>
+                """, unsafe_allow_html=True)
+                
+                if st.button("Continue to Citizen Portal →", use_container_width=True, key="citizen_continue_btn"):
+                    st.session_state.page = "user"
                     st.rerun()
 
-                else:
-                    st.error("Invalid credentials")
+            else:  # Official / Employee Portal
+                st.markdown("<h4 style='color: var(--text-dark); margin-bottom: 1rem;'>Enter Credentials</h4>", unsafe_allow_html=True)
+                
+                email = st.text_input(
+                    "Email Address",
+                    placeholder="employee@loksevaai.gov",
+                    key="login_email_input"
+                )
+                
+                password = st.text_input(
+                    "Password",
+                    type="password",
+                    placeholder="••••••••",
+                    key="login_password_input"
+                )
+                
+                st.markdown("<div style='height: 15px;'></div>", unsafe_allow_html=True)
+                
+                login_btn = st.button("Access Dashboard", use_container_width=True, key="official_login_btn")
+                
+                if login_btn:
+                    if not email or not password:
+                        st.error("Please fill in both email and password fields.")
+                    else:
+                        ok, official_role = login(email, password)
+                        if ok:
+                            st.success("Authorized! Directing to dashboard...")
+                            if official_role == "admin":
+                                st.session_state.page = "admin"
+                            elif official_role == "manager":
+                                st.session_state.page = "manager"
+                            st.rerun()
+                        else:
+                            st.error("Invalid employee credentials. Please check spelling or contact IT.")
 
+    # Demo credentials notice in a formal footer
     st.markdown("""
-    <div style="margin-top:30px;font-size:14px;color:gray;">
-    Demo accounts:<br>
-    admin@loksevaai.gov / admin123<br>
-    manager@loksevaai.gov / manager123
+    <div style="margin-top: 40px; text-align: center;">
+        <div style="display: inline-block; background-color: var(--bg-card); border: 1.5px dashed var(--border-color); border-radius: 8px; padding: 1rem 2rem; max-width: 480px;">
+            <p style="margin: 0; font-size: 0.85rem; font-weight: 600; color: var(--text-dark);">Demo Access Accounts:</p>
+            <p style="margin: 0.3rem 0 0; font-size: 0.85rem; color: var(--text-body);">
+                <strong>Administrator:</strong> admin@loksevaai.gov / admin123<br>
+                <strong>Manager:</strong> manager@loksevaai.gov / manager123
+            </p>
+        </div>
     </div>
     """, unsafe_allow_html=True)
