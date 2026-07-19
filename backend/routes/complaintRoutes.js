@@ -17,11 +17,13 @@ const upload = multer({ storage: storage });
 
 const {
   createComplaint,
-  getComplaintById
+  getComplaintById,
+  downloadReceipt
 } = require("../controllers/complaintController");
 
 router.post("/complaints", upload.single("image"), createComplaint);
 router.get("/complaints/:id", getComplaintById);
+router.get("/complaints/:trackingId/receipt", downloadReceipt);
 
 const { getAllComplaints, updateComplaint } = require("../controllers/complaintController");
 

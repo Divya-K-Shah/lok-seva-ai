@@ -26,7 +26,7 @@ def render():
     <div class="hero-wrap">
         <div class="hero-tag"><i class="fa-solid fa-magnifying-glass-location" style="color: #38bdf8; margin-right: 6px;"></i> Track Status</div>
         <div class="hero-title">Grievance <span>Tracking</span></div>
-        <p class="hero-sub">Enter your unique reference ID to verify the status, department routing, and progress of your grievance.</p>
+        <p class="hero-sub">Enter your unique tracking ID to verify the status, department routing, and progress of your grievance.</p>
     </div>
     """, unsafe_allow_html=True)
 
@@ -45,11 +45,11 @@ def render():
             </div>
             """, unsafe_allow_html=True)
 
-            cid = st.text_input("Complaint ID Reference", label_visibility="collapsed", placeholder="e.g. 25", key="track_id_input")
+            cid = st.text_input("Complaint ID Reference", label_visibility="collapsed", placeholder="e.g. LSA-2026-000123", key="track_id_input")
             
             st.markdown("<div style='height: 5px;'></div>", unsafe_allow_html=True)
             st.markdown('<div class="track-btn-container">', unsafe_allow_html=True)
-            search = st.button("Search Reference ID →", use_container_width=True, key="track_complaint_search_btn")
+            search = st.button("Search Tracking ID →", use_container_width=True, key="track_complaint_search_btn")
             st.markdown('</div>', unsafe_allow_html=True)
 
     if "tracked_id" not in st.session_state:
@@ -63,7 +63,7 @@ def render():
         try:
             r = requests.get(f"{API_URL}/complaints/{target_id}")
             if r.status_code != 200:
-                st.error("Grievance reference ID not found. Please verify the ID number.")
+                st.error("Grievance tracking ID not found. Please verify the ID number.")
                 return
             data = r.json()
         except Exception as e:
@@ -136,7 +136,7 @@ def render():
                 <h3 style="color: var(--primary-blue); font-size: 1.3rem; margin-top: 0; margin-bottom: 1rem;">Grievance Details</h3>
                 <div style="background-color: var(--bg-main); padding: 1.2rem; border-radius: 8px; border: 1px solid var(--border-color); margin-bottom: 1.2rem;">
                     <p style="margin: 0 0 0.5rem; font-size: 1rem; color: var(--text-dark);">
-                        <strong>Reference ID:</strong> <span class="complaint-id" style="font-size: 1.4rem;">#{data["id"]}</span>
+                        <strong>Tracking ID:</strong> <span class="complaint-id" style="font-size: 1.4rem;">{data.get("tracking_id", "#" + str(data["id"]))}</span>
                     </p>
                     <p style="margin: 0.3rem 0; font-size: 0.92rem; color: var(--text-body); line-height: 1.6;">
                         <strong>Assigned Department:</strong> {data["department"]}<br>
@@ -159,7 +159,7 @@ def render():
                 <div class="lk-card" style="text-align: center; height: 100%;">
                     <h4 style="color: var(--text-dark); margin-top: 0; margin-bottom: 0.8rem; font-size: 1.05rem;"><i class="fa-regular fa-image"></i> Attachment Evidence</h4>
                 """, unsafe_allow_html=True)
-                st.image(f"{API_URL}/{image_path}", caption=f"Evidence for ID: {data['id']}", use_container_width=True)
+                st.image(f"{API_URL}/{image_path}", caption=f"Evidence for ID: {data.get('tracking_id', data['id'])}", use_container_width=True)
                 st.markdown("</div>", unsafe_allow_html=True)
             else:
                 st.markdown("""

@@ -143,7 +143,7 @@ def render():
         st.info("No complaints match the filter to view details.")
         return
 
-    selected_id = st.selectbox("Select Grievance Reference ID", complaint_ids, key="admin_select_cid")
+    selected_id = st.selectbox("Select Grievance Tracking ID", complaint_ids, key="admin_select_cid")
 
     if selected_id:
         selected_row = filtered_df[filtered_df["id"] == selected_id].iloc[0]

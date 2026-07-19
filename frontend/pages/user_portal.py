@@ -99,7 +99,7 @@ def render():
                     <div class="lk-card" style="border-left: 5px solid var(--secondary-gold);">
                         <p style="margin: 0; font-size: 1rem; color: var(--text-dark);"><strong>Complaint Registered Successfully</strong></p>
                         <p style="margin: 0.5rem 0; font-size: 1.1rem; color: var(--secondary-gold);">
-                            Complaint ID: <span class="complaint-id">{c["id"]}</span>
+                            Complaint ID: <span class="complaint-id">{c.get("tracking_id", c["id"])}</span>
                         </p>
                         <p style="margin: 0; font-size: 0.95rem; color: var(--text-body);">
                             <strong>Assigned Department:</strong> {c["department"]}<br>
@@ -107,6 +107,20 @@ def render():
                         </p>
                     </div>
                     """, unsafe_allow_html=True)
+
+                    if "tracking_id" in c:
+                        try:
+                            receipt_res = requests.get(f"{API_URL}/complaints/{c['tracking_id']}/receipt")
+                            if receipt_res.status_code == 200:
+                                st.download_button(
+                                    label="📄 Download Acknowledgement Receipt",
+                                    data=receipt_res.content,
+                                    file_name=f"{c['tracking_id']}.pdf",
+                                    mime="application/pdf",
+                                    use_container_width=True
+                                )
+                        except Exception:
+                            pass
 
                     colA, colB = st.columns(2)
                     with colA:

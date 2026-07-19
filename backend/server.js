@@ -7,6 +7,7 @@ const path = require("path");
 
 // ✅ ADD THIS LINE
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
 const complaintRoutes = require("./routes/complaintRoutes");
