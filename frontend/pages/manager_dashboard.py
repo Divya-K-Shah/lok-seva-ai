@@ -139,9 +139,9 @@ def render():
             </p>
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; font-size: 0.92rem; color: var(--text-body);">
                 <div>
-                    <strong>Category Tag:</strong> {selected_row.get('category', 'N/A').upper()}<br>
-                    <strong>Priority:</strong> {selected_row.get('priority', 'N/A').upper()}<br>
-                    <strong>Current Status:</strong> {selected_row.get('status', 'N/A').upper()}
+                    <strong>Category Tag:</strong> {(selected_row.get('category') or 'N/A').upper()}<br>
+                    <strong>Priority:</strong> {(selected_row.get('priority') or 'N/A').upper()}<br>
+                    <strong>Current Status:</strong> {(selected_row.get('status') or 'N/A').upper()}
                 </div>
                 <div>
                     <strong>Assigned Department:</strong> {selected_row.get('department', 'N/A')}<br>

@@ -3,7 +3,7 @@ import streamlit as st
 def render():
     st.markdown("""
     <div class="hero-wrap">
-        <div class="hero-tag"><i class="fa-solid fa-building-columns" style="color: #38bdf8; margin-right: 6px;"></i> MUNICIPAL CORPORATION PORTAL</div>
+        <div class="hero-tag"><i class="fa-solid fa-building-columns" style="color: #FFE0B2; margin-right: 6px;"></i> MUNICIPAL CORPORATION PORTAL</div>
         <div class="hero-title">Welcome to <span>LokSevaAI</span></div>
         <p class="hero-sub">
         LokSevaAI is the smart civic grievance redressal and routing platform. Powered by artificial intelligence, we automatically route your complaints to correct departments for rapid SLA-tracked resolution.
@@ -15,7 +15,7 @@ def render():
     st.markdown("""
     <div style="text-align: center; margin-top: 10px; margin-bottom: 25px;">
         <h4 style="color: var(--text-muted); font-size: 0.88rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600;">
-            <i class="fa-solid fa-chart-line" style="color: var(--primary-blue); margin-right: 6px;"></i> Real-Time Platform Operations Metrics
+            <i class="fa-solid fa-chart-line" style="color: var(--navy); margin-right: 6px;"></i> Real-Time Platform Operations Metrics
         </h4>
     </div>
     """, unsafe_allow_html=True)
@@ -44,8 +44,8 @@ def render():
         """, unsafe_allow_html=True)
     with colD:
         st.markdown("""
-        <div class="stat-tile" style="border-color: var(--secondary-gold);">
-            <div class="num" style="color: var(--secondary-gold);">96.2%</div>
+        <div class="stat-tile" style="border-top-color: var(--saffron);">
+            <div class="num" style="color: var(--saffron);">96.2%</div>
             <div class="lbl">Citizen Rating</div>
         </div>
         """, unsafe_allow_html=True)
@@ -99,8 +99,8 @@ def render():
     with c1:
         st.markdown("""
         <div class="lk-card" style="min-height: 220px;">
-            <h4 style="color: var(--primary-blue); font-size: 1.25rem; margin-top: 0;">
-                <i class="fa-solid fa-brain" style="color: var(--accent-teal); margin-right: 8px;"></i> Smart AI Routing
+            <h4 style="color: var(--navy); font-size: 1.25rem; margin-top: 0;">
+                <i class="fa-solid fa-brain" style="color: var(--india-green); margin-right: 8px;"></i> Smart AI Routing
             </h4>
             <p style="color: var(--text-body); font-size: 0.95rem; margin-top: 0.6rem; line-height: 1.55;">
             Our machine learning models analyze your complaint description and immediately assign it to the responsible municipal department.
@@ -111,8 +111,8 @@ def render():
     with c2:
         st.markdown("""
         <div class="lk-card" style="min-height: 220px;">
-            <h4 style="color: var(--primary-blue); font-size: 1.25rem; margin-top: 0;">
-                <i class="fa-solid fa-clock-rotate-left" style="color: var(--secondary-gold); margin-right: 8px;"></i> SLA & Priority Tracking
+            <h4 style="color: var(--navy); font-size: 1.25rem; margin-top: 0;">
+                <i class="fa-solid fa-clock-rotate-left" style="color: var(--saffron); margin-right: 8px;"></i> SLA &amp; Priority Tracking
             </h4>
             <p style="color: var(--text-body); font-size: 0.95rem; margin-top: 0.6rem; line-height: 1.55;">
             High priority and critical problems are flagged automatically. Our system generates strict deadlines for completion and tracks them in real time.
@@ -123,8 +123,8 @@ def render():
     with c3:
         st.markdown("""
         <div class="lk-card" style="min-height: 220px;">
-            <h4 style="color: var(--primary-blue); font-size: 1.25rem; margin-top: 0;">
-                <i class="fa-solid fa-eye" style="color: var(--green-success); margin-right: 8px;"></i> Civic Transparency
+            <h4 style="color: var(--navy); font-size: 1.25rem; margin-top: 0;">
+                <i class="fa-solid fa-eye" style="color: var(--india-green); margin-right: 8px;"></i> Civic Transparency
             </h4>
             <p style="color: var(--text-body); font-size: 0.95rem; margin-top: 0.6rem; line-height: 1.55;">
             Every complaint receives a tracking reference. Citizens can monitor resolution progress, department actions, and updates.

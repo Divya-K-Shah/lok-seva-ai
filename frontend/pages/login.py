@@ -12,7 +12,7 @@ def render():
 
     st.markdown("""
     <div style="text-align: center; margin-bottom: 2rem;">
-        <h2 style='margin-bottom: 0.2rem; color: var(--primary-blue); font-size: 2.2rem;'>🔐 Portal Secure Access</h2>
+        <h2 style='margin-bottom: 0.2rem; color: var(--navy); font-size: 2.2rem;'>🔐 Portal Secure Access</h2>
         <p style='color: var(--text-muted); font-size: 1rem;'>Select your access portal below to continue</p>
     </div>
     """, unsafe_allow_html=True)
@@ -32,7 +32,7 @@ def render():
 
             if role == "Citizen Portal":
                 st.markdown("""
-                <div style="background-color: var(--bg-main); padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem; border: 1px solid var(--border-color);">
+                <div style="background-color: #E8F5E9; padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem; border: 1px solid #A5D6A7; border-left: 4px solid var(--india-green);">
                     <p style="color: var(--text-body); font-size: 0.95rem; line-height: 1.5; margin: 0;">
                     📢 Public portal for citizens to register issues, upload image attachments, and track department resolution.
                     </p>
@@ -81,8 +81,8 @@ def render():
     # Demo credentials notice in a formal footer
     st.markdown("""
     <div style="margin-top: 40px; text-align: center;">
-        <div style="display: inline-block; background-color: var(--bg-card); border: 1.5px dashed var(--border-color); border-radius: 8px; padding: 1rem 2rem; max-width: 480px;">
-            <p style="margin: 0; font-size: 0.85rem; font-weight: 600; color: var(--text-dark);">Demo Access Accounts:</p>
+        <div style="display: inline-block; background-color: var(--bg-card); border: 1.5px dashed var(--saffron); border-radius: 8px; padding: 1rem 2rem; max-width: 480px;">
+            <p style="margin: 0; font-size: 0.85rem; font-weight: 600; color: var(--india-green);">Demo Access Accounts:</p>
             <p style="margin: 0.3rem 0 0; font-size: 0.85rem; color: var(--text-body);">
                 <strong>Administrator:</strong> admin@loksevaai.gov / admin123<br>
                 <strong>Manager:</strong> manager@loksevaai.gov / manager123
